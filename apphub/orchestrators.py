@@ -414,6 +414,11 @@ class Kubernetes(IContainerOrchestrator):
             except Exception as e:
                 logger.warning(f"Could not read T4_PROPERTIES_PATH ({self._t4_properties_path}): {e}")
 
+        # Overlay that explains a dropped connection (OOM, eviction, node down...) by asking the
+        # hub's /services/nsm-diag; see apphub/nsm_diag/static/vnc_overlay.js
+        from apphub.nsm_diag.vnc import kasm_patch
+        patches += " && " + kasm_patch()
+
         patches = escape_for_yaml(patches)
 
         # Load the manifest from a file with replaceable strings

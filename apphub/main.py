@@ -272,7 +272,7 @@ async def welcome_and_login_page(request: Request):
     # Jinja2 template with login page
     is_ngd_auth = NEXTGENDEM_BASE_URL is not None
     _ = dict(request=request, is_ngd_auth=is_ngd_auth)
-    return templates.TemplateResponse("login.html", _)
+    return templates.TemplateResponse(request, "login.html", _)
 
 
 async def check_credentials(user, password):
